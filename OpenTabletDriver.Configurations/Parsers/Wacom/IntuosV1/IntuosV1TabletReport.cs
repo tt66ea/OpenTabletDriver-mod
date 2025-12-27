@@ -20,7 +20,9 @@ namespace OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV1
                 Y = (report[8] & 0x7F) - 64
             };
 
-            Pressure = (uint)((report[6] << 3) | ((report[7] & 0xC0) >> 5) | (report[1] & 1));
+            // Pressure = (uint)((report[6] << 3) | ((report[7] & 0xC0) >> 5) | (report[1] & 1));
+            
+            Pressure = Unsafe.ReadUnaligned<ushort>(ref report[6]);
 
             var penByte = report[1];
             PenButtons = new bool[]
