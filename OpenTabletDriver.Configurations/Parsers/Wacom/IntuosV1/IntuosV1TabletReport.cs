@@ -24,7 +24,7 @@ namespace OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV1
             // Pressure = (uint)((report[6] << 3) | ((report[7] & 0xC0) >> 5) | (report[1] & 1));
             byte rawHigh = (report[1]);
             rawHigh &= 0x0F; // 只保留低 4 位
-            rawHigh = rawHigh > 4 ? (byte)4 : rawHigh;
+            rawHigh = rawHigh > 5 ? (byte)5 : rawHigh;
             rawHigh >>= 1;
             int pressureVal = ((rawHigh << 8) | report[6]) & 0x0FFF;
 
