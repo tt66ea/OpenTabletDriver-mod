@@ -25,14 +25,14 @@ namespace OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV1
             byte rawHigh = (report[1]);
             rawHigh &= 0x0F; // 只保留低 4 位
             rawHigh = rawHigh > 5 ? (byte)5 : rawHigh;
-            rawHigh >>= 1;
+            // rawHigh >>= 1;
             int pressureVal = ((rawHigh << 8) | report[6]) & 0x0FFF;
 
             // 钳制最大值 (LP-190 物理极限通常是 2048)
             if (pressureVal > 2047) pressureVal = 2047;
 
              // 5. 虚拟笔尖 (Virtual Tip)
-            bool tip = pressureVal > 100;
+            bool tip = pressureVal > 40;
             Pressure = (uint)pressureVal;
 
             var penByte = report[1];
