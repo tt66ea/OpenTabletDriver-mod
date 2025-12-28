@@ -22,25 +22,17 @@ namespace OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV1
             };
 
             // Pressure = (uint)((report[6] << 3) | ((report[7] & 0xC0) >> 5) | (report[1] & 1));
-            
-            byte rawHigh = report[6];
-
-            // 手术过程:
-            // 1. (rawHigh & ~0x0C): 把 Bit 2 和 Bit 3 挖空，保留其他位 (如 1, 2, 16...)
-            // 2. (rawHigh & 0x04) << 1: 把原来的 Bit 2 (4) 移到 Bit 3 (8)
-            // 3. (rawHigh & 0x08) >> 1: 把原来的 Bit 3 (8) 移到 Bit 2 (4)
-            byte fixedHigh = (byte)((rawHigh & ~0x0C) | ((rawHigh & 0x04) << 1) | ((rawHigh & 0x08) >> 1));
-
-            // 组合低位 (data[7]) 获得最终压力
-            // 掩码 0x0FFF 依然保留，以防万一最高位有干扰
-            int pressureVal = ((fixedHigh << 8) | report[7]) & 0x0FFF;
+            byte rawHigh = (report[1]);
+            rawHigh &= 0x0F; // 只保留低 4 位
+            rawHigh = rawHigh > 4 ? (byte)4 : rawHigh;
+            rawHigh >>= 1;
+            int pressureVal = ((rawHigh << 8) | report[6]) & 0x0FFF;
 
             // 钳制最大值 (LP-190 物理极限通常是 2048)
             if (pressureVal > 2047) pressureVal = 2047;
 
              // 5. 虚拟笔尖 (Virtual Tip)
-            // 阈值设为 10 (约 0.5% 压力)，既灵敏又防误触
-            bool tip = pressureVal > 10;
+            bool tip = pressureVal > 100;
             Pressure = (uint)pressureVal;
 
             var penByte = report[1];
