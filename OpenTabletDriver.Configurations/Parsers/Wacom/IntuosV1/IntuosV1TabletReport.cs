@@ -32,7 +32,7 @@ namespace OpenTabletDriver.Configurations.Parsers.Wacom.IntuosV1
             if (pressureVal > 2047) pressureVal = 2047;
 
              // 5. 虚拟笔尖 (Virtual Tip)
-            bool tip = pressureVal > 40;
+            bool tip = pressureVal > 1;
             Pressure = (uint)pressureVal;
 
             var penByte = report[1];
