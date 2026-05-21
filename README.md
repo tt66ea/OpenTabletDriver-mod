@@ -2,6 +2,11 @@
 
 # OpenTabletDriver
 
+自己魔改的版本，针对lp190在pth-451上的使用，大幅修改了intuos-pro的解析，原装笔已不可用
+
+仅实现了点击功能，按钮和压感无法修复；主要用于osu，提供戳板适配
+
+---
 English | [한국어](docs/README_KO.md) | [Español](docs/README_ES.md) | [Русский](docs/README_RU.md) | [简体中文](docs/README_CN.md) | [Français](docs/README_FR.md) | [Deutsch](docs/README_DE.md)
 
 OpenTabletDriver is an open source, cross platform, user mode tablet driver. The goal of OpenTabletDriver is to be cross platform as possible with the highest compatibility in an easily configurable graphical user interface.
